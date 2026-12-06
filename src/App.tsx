@@ -85,7 +85,7 @@ function Editor() {
     }; img.src = URL.createObjectURL(file)
   }
   const f = (k: keyof Resume, ph: string) => <input className={inp} placeholder={ph} value={r[k] as string} onChange={e => u({ [k]: e.target.value })} />
-  return <div className="h-screen flex flex-col">
+  return <><div className="h-screen flex flex-col print:hidden">
     <div className="bg-white border-b px-4 py-2 flex flex-wrap items-center gap-2">
       <Link to="/" className={btn}><ArrowLeft size={14} />Back</Link>
       <input className={inp + ' max-w-xs'} value={r.name} onChange={e => u({ name: e.target.value })} />
@@ -125,6 +125,7 @@ function Editor() {
         <div className="sticky top-0 z-10 flex gap-2 mb-2"><button className={btn} onClick={() => setZoom(z => Math.max(.3, z - .1))}>−</button>
           <button className={btn} onClick={() => setZoom(z => Math.min(1.5, z + .1))}>+</button></div>
         <Preview r={r} zoom={zoom} /></div></div></div>
+    <div className="hidden print:block"><Preview r={r} /></div></>
 }
 
 export default function App() {
