@@ -44,7 +44,7 @@ export function Preview({ r, zoom = 1 }: { r: Resume; zoom?: number }) {
   const side = r.template === 'sidebar'
   return <div className="zw" style={{ zoom }}>
     <style>{`@page{size:${r.page === 'a4' ? 'A4' : 'letter'};margin:0}`}</style>
-    <div id="sheet" style={{ width: w, minHeight: h, background: '#fff', color: '#111', boxShadow: '0 2px 12px #0003',
+    <div className="sheet" style={{ width: w, minHeight: h, background: '#fff', color: '#111', boxShadow: '0 2px 12px #0003',
       fontFamily: r.font, fontSize: `${r.size}pt`, lineHeight: 1.4, boxSizing: 'border-box',
       display: side ? 'grid' : 'block', gridTemplateColumns: side ? '32% 1fr' : undefined, padding: side ? 0 : '16mm' }}>
       {side ? <>
