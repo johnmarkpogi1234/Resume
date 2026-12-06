@@ -1,8 +1,0 @@
-@import "tailwindcss";
-body{margin:0;font-family:Inter,Arial,sans-serif;background:#f3f4f6}
-@media print{
- body *{visibility:hidden}
- #sheet,#sheet *{visibility:visible}
- #sheet{position:absolute;left:0;top:0;box-shadow:none!important}
- .zw{zoom:1!important}
-}
